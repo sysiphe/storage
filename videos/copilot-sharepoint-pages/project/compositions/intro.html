@@ -1,0 +1,44 @@
+<template>
+  <style>
+#root { position:absolute; inset:0; background:#0E1A2B; font-family:Inter, sans-serif; color:#F4EFE6; overflow:hidden; }
+.hdr { position:absolute; left:150px; top:120px; }
+.hdr .tag { font-size:26px; font-weight:700; letter-spacing:.18em; color:#D9A441; }
+.hdr .ttl { font-size:64px; font-weight:700; letter-spacing:-.02em; margin-top:10px; }
+.win { position:absolute; background:#FFFFFF; border-radius:18px; box-shadow:0 30px 80px rgba(0,0,0,.45); overflow:hidden; color:#1B2533; }
+.bar { height:56px; background:#F1F3F6; border-bottom:1px solid #DDE2E8; display:flex; align-items:center; padding:0 22px; gap:10px; }
+.dot { width:13px; height:13px; border-radius:50%; background:#CBD2DB; }
+.site { font-size:22px; font-weight:700; margin-left:16px; color:#1B2533; }
+.cmd { height:64px; display:flex; align-items:center; gap:34px; padding:0 30px; border-bottom:1px solid #E6EAEF; font-size:22px; color:#3A4656; }
+.sk { background:#E3E8EE; border-radius:8px; }
+.cursor { position:absolute; width:44px; height:44px; z-index:50; }
+.ring { position:absolute; width:70px; height:70px; border-radius:50%; border:4px solid #1FA59A; opacity:0; z-index:49; }
+.cap { position:absolute; left:0; right:0; bottom:110px; text-align:center; font-size:40px; font-weight:700; color:#F4EFE6; }
+.cap b { color:#D9A441; }
+
+#in-h1 { position:absolute; left:150px; top:330px; font-size:96px; font-weight:900; letter-spacing:-.03em; width:1100px; line-height:1.05; }
+#in-h2 { position:absolute; left:150px; top:600px; font-size:48px; font-weight:400; color:#F4EFE6; }
+#in-h2 b { color:#D9A441; font-weight:700; }
+#in-chip { position:absolute; left:150px; top:720px; padding:14px 26px; border:2px solid #1FA59A; border-radius:40px; font-size:28px; font-weight:700; color:#1FA59A; }
+#in-page { position:absolute; right:150px; top:210px; width:470px; height:640px; padding:28px; }
+#in-page .sk { position:absolute; }
+</style>
+  <div id="root" data-composition-id="intro" data-width="1920" data-height="1080">
+   <div id="intro-w" style="position:absolute;inset:0;">
+    <div id="in-h1">Need a SharePoint page, fast?</div>
+    <div id="in-h2">Let <b>Copilot</b> write the first draft.</div>
+    <div id="in-chip">4 steps · 1 minute</div>
+    <div class="win" id="in-page"><div class="sk" id="in-b0" style="left:28px;top:28px;width:414px;height:170px;background:#CFE9E6"></div><div class="sk" id="in-b1" style="left:28px;top:226px;width:300px;height:26px;"></div><div class="sk" id="in-b2" style="left:28px;top:268px;width:380px;height:18px;"></div><div class="sk" id="in-b3" style="left:28px;top:300px;width:340px;height:18px;"></div><div class="sk" id="in-b4" style="left:28px;top:350px;width:196px;height:150px;"></div><div class="sk" id="in-b5" style="left:246px;top:350px;width:196px;height:150px;"></div><div class="sk" id="in-b6" style="left:28px;top:530px;width:414px;height:18px;"></div><div class="sk" id="in-b7" style="left:28px;top:562px;width:300px;height:18px;"></div></div>
+   </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#in-h1", {opacity:0, y:40}, {opacity:1, y:0, duration:0.6, ease:"power3.out"}, 0.1);
+    tl.fromTo("#in-page", {opacity:0, y:40}, {opacity:1, y:0, duration:0.7, ease:"power3.out"}, 0.4);
+    tl.fromTo("#in-page .sk", {opacity:0, scaleX:0.2, transformOrigin:"left center"}, {opacity:1, scaleX:1, duration:0.35, stagger:0.22, ease:"power2.out"}, 2.4);
+    tl.fromTo("#in-h2", {opacity:0, y:24}, {opacity:1, y:0, duration:0.5, ease:"power3.out"}, 2.3);
+    tl.fromTo("#in-chip", {opacity:0, scale:0.7}, {opacity:1, scale:1, duration:0.4, ease:"back.out(2)"}, 5.5);
+    tl.to("#intro-w", {opacity:0, duration:0.3}, 6.45);
+
+    window.__timelines["intro"] = tl;
+  </script>
+</template>

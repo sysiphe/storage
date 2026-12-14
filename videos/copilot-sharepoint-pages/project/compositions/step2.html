@@ -1,0 +1,48 @@
+<template>
+  <style>
+#root { position:absolute; inset:0; background:#0E1A2B; font-family:Inter, sans-serif; color:#F4EFE6; overflow:hidden; }
+.hdr { position:absolute; left:150px; top:120px; }
+.hdr .tag { font-size:26px; font-weight:700; letter-spacing:.18em; color:#D9A441; }
+.hdr .ttl { font-size:64px; font-weight:700; letter-spacing:-.02em; margin-top:10px; }
+.win { position:absolute; background:#FFFFFF; border-radius:18px; box-shadow:0 30px 80px rgba(0,0,0,.45); overflow:hidden; color:#1B2533; }
+.bar { height:56px; background:#F1F3F6; border-bottom:1px solid #DDE2E8; display:flex; align-items:center; padding:0 22px; gap:10px; }
+.dot { width:13px; height:13px; border-radius:50%; background:#CBD2DB; }
+.site { font-size:22px; font-weight:700; margin-left:16px; color:#1B2533; }
+.cmd { height:64px; display:flex; align-items:center; gap:34px; padding:0 30px; border-bottom:1px solid #E6EAEF; font-size:22px; color:#3A4656; }
+.sk { background:#E3E8EE; border-radius:8px; }
+.cursor { position:absolute; width:44px; height:44px; z-index:50; }
+.ring { position:absolute; width:70px; height:70px; border-radius:50%; border:4px solid #1FA59A; opacity:0; z-index:49; }
+.cap { position:absolute; left:0; right:0; bottom:110px; text-align:center; font-size:40px; font-weight:700; color:#F4EFE6; }
+.cap b { color:#D9A441; }
+
+.tpl { position:absolute; width:440px; height:300px; background:#fff; border-radius:16px; box-shadow:0 20px 50px rgba(0,0,0,.35); color:#1B2533; }
+.tpl .lbl { position:absolute; left:28px; bottom:22px; font-size:30px; font-weight:700; }
+.tpl .sk { position:absolute; }
+#s2-blank { background:transparent; border:3px dashed #8A97AA; box-shadow:none; color:#F4EFE6; }
+#s2-blank .lbl { color:#F4EFE6; }
+#s2-blank .plus { position:absolute; left:0; right:0; top:70px; text-align:center; font-size:90px; font-weight:400; color:#8A97AA; }
+</style>
+  <div id="root" data-composition-id="step2" data-width="1920" data-height="1080">
+   <div id="step2-w" style="position:absolute;inset:0;">
+    <div class="hdr" id="s2-hdr"><div class="tag">STEP 2</div><div class="ttl">Pick a template</div></div>
+    <div class="tpl" id="s2-news" style="left:150px;top:330px;"><div class="sk" style="left:28px;top:26px;width:384px;height:110px;background:#CFE9E6"></div><div class="sk" style="left:28px;top:156px;width:250px;height:18px"></div><div class="sk" style="left:28px;top:186px;width:320px;height:18px"></div><div class="lbl">Newsletter</div></div>
+    <div class="tpl" id="s2-event" style="left:630px;top:330px;"><div class="sk" style="left:28px;top:26px;width:384px;height:110px;background:#F3E3C3"></div><div class="sk" style="left:28px;top:156px;width:250px;height:18px"></div><div class="sk" style="left:28px;top:186px;width:320px;height:18px"></div><div class="lbl">Event</div></div>
+    <div class="tpl" id="s2-status" style="left:1110px;top:330px;"><div class="sk" style="left:28px;top:26px;width:384px;height:110px;background:#DCE3F5"></div><div class="sk" style="left:28px;top:156px;width:250px;height:18px"></div><div class="sk" style="left:28px;top:186px;width:320px;height:18px"></div><div class="lbl">Status update</div></div>
+    <div class="tpl" id="s2-proc" style="left:150px;top:670px;"><div class="sk" style="left:28px;top:26px;width:384px;height:110px;background:#E6DDF2"></div><div class="sk" style="left:28px;top:156px;width:250px;height:18px"></div><div class="sk" style="left:28px;top:186px;width:320px;height:18px"></div><div class="lbl">Process</div></div>
+    <div class="tpl" id="s2-blank" style="left:630px;top:670px;"><div class="plus">+</div><div class="lbl">Blank page</div></div>
+
+   </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s2-hdr", {opacity:0, y:20}, {opacity:1, y:0, duration:0.45, ease:"power3.out"}, 0.05);
+    tl.fromTo("#s2-news", {opacity:0, y:40, scale:0.94}, {opacity:1, y:0, scale:1, duration:0.45, ease:"power3.out"}, 2.2);
+    tl.fromTo("#s2-event", {opacity:0, y:40, scale:0.94}, {opacity:1, y:0, scale:1, duration:0.45, ease:"power3.out"}, 3.3);
+    tl.fromTo("#s2-status", {opacity:0, y:40, scale:0.94}, {opacity:1, y:0, scale:1, duration:0.45, ease:"power3.out"}, 3.9);
+    tl.fromTo("#s2-proc", {opacity:0, y:40, scale:0.94}, {opacity:1, y:0, scale:1, duration:0.45, ease:"power3.out"}, 5.15);
+    tl.fromTo("#s2-blank", {opacity:0, y:40, scale:0.94}, {opacity:1, y:0, scale:1, duration:0.45, ease:"power3.out"}, 7.0);
+    tl.to("#step2-w", {opacity:0, duration:0.3}, 7.75);
+
+    window.__timelines["step2"] = tl;
+  </script>
+</template>
